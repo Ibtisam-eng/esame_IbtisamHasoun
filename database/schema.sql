@@ -1,48 +1,39 @@
--- ============================================================
---  Esame - Gestionale Prenotazioni Sale Riunioni
---  Script di creazione del database (modalità "DB first")
--- ============================================================
+--  Esame -Prenotazioni Sale Riunioni
+-- Creazione del database 
 
--- Creo il database se non esiste già e mi ci sposto dentro
 CREATE DATABASE IF NOT EXISTS prenotazioni_sale
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
 USE prenotazioni_sale;
 
--- Se rilancio lo script, parto pulito.
--- Cancello prima "prenotazioni" perché dipende da "sale" (foreign key).
-DROP TABLE IF EXISTS prenotazioni;
+DROP 
+ABLE IF EXISTS prenotazioni;
 DROP TABLE IF EXISTS sale;
 
--- ------------------------------------------------------------
 --  Tabella: sale
--- ------------------------------------------------------------
+
 CREATE TABLE sale (
-    id       INT AUTO_INCREMENT PRIMARY KEY,
-    nome     VARCHAR(100) NOT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
     capienza INT NOT NULL,
-    piano    INT NOT NULL
+    piano INT NOT NULL
 );
 
--- ------------------------------------------------------------
 --  Tabella: prenotazioni
---  sala_id è la FOREIGN KEY che collega la prenotazione alla sala
--- ------------------------------------------------------------
+
 CREATE TABLE prenotazioni (
-    id                INT AUTO_INCREMENT PRIMARY KEY,
-    sala_id           INT NOT NULL,
-    nome_prenotante   VARCHAR(100) NOT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sala_id INT NOT NULL,
+    nome_prenotante VARCHAR(100) NOT NULL,
     data_prenotazione DATE NOT NULL,
-    ora_inizio        TIME NOT NULL,
-    ora_fine          TIME NOT NULL,
-    CONSTRAINT fk_prenotazioni_sala
-        FOREIGN KEY (sala_id) REFERENCES sale(id)
+    ora_inizio TIME NOT NULL,
+    ora_fine TIME NOT NULL,
+    CONSTRAINT fk_prenotazioni_sala FOREIGN KEY (sala_id) REFERENCES sale(id)
 );
 
--- ------------------------------------------------------------
---  Dati di esempio
--- ------------------------------------------------------------
+--  riempimento tabelle 
+
 INSERT INTO sale (nome, capienza, piano) VALUES
     ('Sala Blu',    8,  1),
     ('Sala Verde',  15, 2),
